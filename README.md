@@ -20,6 +20,16 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Run with Docker
+
+From the repository root, build and start the production frontend:
+
+```bash
+docker compose up --build
+```
+
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000). Run `docker compose down` to remove the container and its network. Compose binds the frontend to the local machine. The image build needs access to npm and Google Fonts for the app's Geist fonts.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

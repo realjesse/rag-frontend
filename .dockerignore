@@ -1,0 +1,14 @@
+.git
+.next
+.idea
+node_modules
+out
+coverage
+next-env.d.ts
+**/*.tsbuildinfo
+**/.env*
+**/.npmrc
+**/.DS_Store
+**/*.pem
+**/*.key
+**/npm-debug.log*
