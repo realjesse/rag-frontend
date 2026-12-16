@@ -1,0 +1,33 @@
+name: security
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  semgrep:
+    name: Run Semgrep Scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Scan source code
+        run: |
+          docker run --rm --volume "$PWD:/src:ro" --workdir /src \
+            semgrep/semgrep:1.189.0 semgrep scan \
+            --config p/javascript --config p/typescript --config p/nextjs \
+            --severity ERROR --error --strict --metrics off --disable-version-check .
